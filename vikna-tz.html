@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Технічне завдання — вікна для будинку</title>
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --muted: #6b6b6b;
+    --faint: #9a9a9a;
+    --line: #e8e8e8;
+    --accent: #1a1a1a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: #ffffff;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 72px 24px 120px;
+  }
+
+  /* ---------- header ---------- */
+  .kicker {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-size: clamp(28px, 6vw, 40px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+    margin-bottom: 28px;
+  }
+  .facts {
+    border-top: 1px solid var(--line);
+    margin-bottom: 8px;
+  }
+  .facts div {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
+  }
+  .facts dt { color: var(--muted); }
+  .facts dd { text-align: right; font-variant-numeric: tabular-nums; }
+  .intent {
+    margin-top: 28px;
+    padding-left: 18px;
+    border-left: 2px solid var(--ink);
+    color: var(--ink);
+    font-size: 16px;
+  }
+  .intent p + p { margin-top: 8px; }
+
+  /* ---------- sections ---------- */
+  section { margin-top: 72px; }
+  .sec-num {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--faint);
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 6px;
+  }
+  h2 {
+    font-size: 22px;
+    letter-spacing: -0.01em;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 28px 0 10px;
+  }
+  p { margin-bottom: 14px; max-width: 65ch; }
+  p:last-child { margin-bottom: 0; }
+  .note { color: var(--muted); font-size: 15px; }
+
+  ul, ol { margin: 0 0 14px; padding-left: 22px; }
+  li { margin-bottom: 7px; }
+  li::marker { color: var(--faint); }
+  ol li::marker { font-variant-numeric: tabular-nums; }
+
+  /* question phrased as a quote to ask */
+  .ask {
+    font-style: italic;
+    padding-left: 18px;
+    border-left: 2px solid var(--line);
+    margin: 14px 0;
+    color: var(--ink);
+  }
+
+  /* warning-ish plain callout */
+  .flag {
+    margin: 18px 0 0;
+    padding: 14px 18px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 15px;
+  }
+  .flag strong { display: block; margin-bottom: 4px; }
+
+  /* checklist */
+  .check { list-style: none; padding: 0; }
+  .check li {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line);
+    margin: 0;
+  }
+  .check li::before {
+    content: "";
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid var(--faint);
+    border-radius: 4px;
+    transform: translateY(2px);
+  }
+
+  /* spec blocks */
+  .spec { border-top: 1px solid var(--line); }
+  .spec-row {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .spec-row h4 {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .spec-row ul { margin: 0; padding-left: 20px; }
+  .spec-row li { margin-bottom: 4px; font-size: 15.5px; }
+
+  /* closing */
+  .closing {
+    margin-top: 72px;
+    padding-top: 40px;
+    border-top: 1px solid var(--ink);
+  }
+  .closing blockquote {
+    font-size: clamp(19px, 4vw, 24px);
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    font-weight: 600;
+    margin: 20px 0 24px;
+  }
+
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    .page { padding: 48px 20px 80px; }
+    section { margin-top: 56px; }
+    .spec-row { grid-template-columns: 1fr; gap: 6px; padding: 14px 0; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header>
+    <p class="kicker">Технічне завдання</p>
+    <h1>Вікна та двері для будинку</h1>
+    <dl class="facts">
+      <div><dt>Локація</dt><dd>Івано-Франківська обл., Підлужжя</dd></div>
+      <div><dt>Тип</dt><dd>Одноповерховий будинок</dd></div>
+      <div><dt>Площа</dt><dd>77,7 м²</dd></div>
+      <div><dt>Стіни</dt><dd>Газоблок 400 мм</dd></div>
+      <div><dt>Вікна</dt><dd>7 шт.</dd></div>
+      <div><dt>Двері</dt><dd>2 шт.</dd></div>
+    </dl>
+    <div class="intent">
+      <p>Хочу максимально енергоефективне рішення з хорошим співвідношенням ціна/якість.</p>
+      <p>Планую, щоб вікна прослужили 20–30 років без проблем.</p>
+    </div>
+  </header>
+
+  <section>
+    <p class="sec-num">01</p>
+    <h2>Який профіль хочу</h2>
+    <p>Запитайте, чи можуть запропонувати:</p>
+    <ul>
+      <li>VEKA Softline 82 MD</li>
+      <li>Aluplast Ideal 8000</li>
+      <li>REHAU Synego MD</li>
+    </ul>
+    <p>або систему аналогічного рівня.</p>
+    <p class="note">Попросіть пояснити, чому вони рекомендують саме свою систему.</p>
+  </section>
+
+  <section>
+    <p class="sec-num">02</p>
+    <h2>Питання щодо профілю</h2>
+    <ol>
+      <li>Який саме профіль ви пропонуєте?</li>
+      <li>Яка монтажна глибина?</li>
+      <li>Скільки ущільнювачів?</li>
+      <li>Чи це MD (центральне ущільнення)?</li>
+      <li>Який клас профілю — Class A чи Class B?</li>
+      <li>Який Uf профілю?</li>
+      <li>Яка максимальна товщина склопакета?</li>
+    </ol>
+  </section>
+
+  <section>
+    <p class="sec-num">03</p>
+    <h2>Питання щодо склопакета</h2>
+    <p>Попросіть запропонувати:</p>
+    <ul>
+      <li>двокамерний пакет;</li>
+      <li>два Low-E скла;</li>
+      <li>аргон;</li>
+      <li>теплу дистанційну рамку.</li>
+    </ul>
+    <p>І запитайте:</p>
+    <ol>
+      <li>Який Ug?</li>
+      <li>Який Uw буде саме для моїх вікон?</li>
+      <li>Яка товщина пакета?</li>
+      <li>Яка дистанційна рамка?</li>
+      <li>Чи використовується аргон?</li>
+      <li>Чи є сонцезахисне скло і чи рекомендують його для моєї орієнтації будинку?</li>
+    </ol>
+  </section>
+
+  <section>
+    <p class="sec-num">04</p>
+    <h2>Питання щодо армування</h2>
+    <p><strong>Це дуже важливо.</strong> Запитайте:</p>
+    <div class="ask">Яке армування буде в рамі?</div>
+    <div class="ask">Яке армування буде в стулці?</div>
+    <div class="ask">Якої товщини метал?</div>
+    <p>Також: чи робите статичний розрахунок великих конструкцій? Особливо для:</p>
+    <ul>
+      <li>вікна 2,17 × 1,80 м;</li>
+      <li>дверей 1,57 × 2,20 м.</li>
+    </ul>
+    <div class="flag">
+      <strong>Червоний прапорець</strong>
+      Якщо відповідь — «не потрібно», це вже насторожує.
+    </div>
+  </section>
+
+  <section>
+    <p class="sec-num">05</p>
+    <h2>Питання щодо конструкції</h2>
+    <div class="ask">Чи рекомендуєте ви робити найбільше вікно повністю відкривним?</div>
+    <p class="note">Очікувана відповідь: «Ні, краще одну частину зробити глухою, щоб зменшити вагу і збільшити довговічність.»</p>
+  </section>
+
+  <section>
+    <p class="sec-num">06</p>
+    <h2>Питання щодо дверей</h2>
+    <ol>
+      <li>Чи рекомендуєте ПВХ-двері чи краще алюмінієві?</li>
+      <li>Який буде поріг?</li>
+      <li>Чи буде багатоточковий замок?</li>
+      <li>Чи буде безпечне скло?</li>
+      <li>Яка максимальна вага стулки?</li>
+    </ol>
+  </section>
+
+  <section>
+    <p class="sec-num">07</p>
+    <h2>Питання щодо фурнітури</h2>
+    <p>Хотів би: Roto, Siegenia, Winkhaus або Maco.</p>
+    <div class="ask">Яку саме модель ви ставите?</div>
+    <p>Не просто бренд. Наприклад:</p>
+    <ul>
+      <li>Roto NX</li>
+      <li>Siegenia Titan</li>
+      <li>Winkhaus activPilot</li>
+    </ul>
+  </section>
+
+  <section>
+    <p class="sec-num">08</p>
+    <h2>Монтаж</h2>
+    <p>Ось тут більшість компаній економить. Я б прямо запитав:</p>
+    <div class="ask">Як саме виконується монтаж?</div>
+    <p>Очікувана відповідь:</p>
+    <ul>
+      <li>пароізоляційна стрічка всередині;</li>
+      <li>монтажна піна;</li>
+      <li>ПСУЛ або паропроникна стрічка зовні;</li>
+      <li>теплий підставочний профіль.</li>
+    </ul>
+    <div class="flag">
+      <strong>Червоний прапорець</strong>
+      Якщо відповідь — «ми ставимо тільки на піну», я б таку компанію одразу відкинув.
+    </div>
+  </section>
+
+  <section>
+    <p class="sec-num">09</p>
+    <h2>Газоблок</h2>
+    <div class="ask">Чи є у вас досвід монтажу саме в газоблок 400?</div>
+    <div class="ask">Як будете кріпити конструкції?</div>
+  </section>
+
+  <section>
+    <p class="sec-num">10</p>
+    <h2>Ламінація</h2>
+    <ol>
+      <li>Яка плівка використовується?</li>
+      <li>Чий виробник?</li>
+      <li>Яка гарантія?</li>
+    </ol>
+    <p class="note">Якщо буде темний колір: чи потрібно інше армування?</p>
+  </section>
+
+  <section>
+    <p class="sec-num">11</p>
+    <h2>Гарантія</h2>
+    <p>Запитайте окремо, на що гарантія:</p>
+    <ul>
+      <li>профіль;</li>
+      <li>склопакет;</li>
+      <li>фурнітура;</li>
+      <li>монтаж.</li>
+    </ul>
+    <p><strong>Це чотири різні речі.</strong></p>
+  </section>
+
+  <section>
+    <p class="sec-num">12</p>
+    <h2>Після монтажу</h2>
+    <p>Запитайте, чи входить:</p>
+    <ul>
+      <li>регулювання через рік;</li>
+      <li>сервіс;</li>
+      <li>повторне налаштування.</li>
+    </ul>
+    <p class="note">Багато хто цього не робить.</p>
+  </section>
+
+  <section>
+    <p class="sec-num">13</p>
+    <h2>Що повинно бути у комерційній пропозиції</h2>
+    <p>Я б попросив, щоб вони вказали:</p>
+    <ul class="check">
+      <li>профіль</li>
+      <li>виробника профілю</li>
+      <li>виробника склопакета</li>
+      <li>формулу склопакета</li>
+      <li>Ug</li>
+      <li>Uw</li>
+      <li>Uf</li>
+      <li>товщину пакета</li>
+      <li>армування</li>
+      <li>товщину армування</li>
+      <li>фурнітуру</li>
+      <li>дистанційну рамку</li>
+      <li>газ</li>
+      <li>монтаж</li>
+      <li>гарантію</li>
+    </ul>
+  </section>
+
+  <section>
+    <p class="sec-num">14</p>
+    <h2>Що я хочу отримати від виробника</h2>
+    <p>По суті, я хочу таку комплектацію:</p>
+    <div class="spec">
+      <div class="spec-row">
+        <h4>Профіль</h4>
+        <ul>
+          <li>VEKA Softline 82 MD, або</li>
+          <li>Aluplast Ideal 8000, або</li>
+          <li>REHAU Synego MD</li>
+        </ul>
+      </div>
+      <div class="spec-row">
+        <h4>Склопакет</h4>
+        <ul>
+          <li>48–52 мм</li>
+          <li>двокамерний</li>
+          <li>2 Low-E скла</li>
+          <li>аргон</li>
+          <li>тепла дистанційна рамка</li>
+        </ul>
+      </div>
+      <div class="spec-row">
+        <h4>Показники</h4>
+        <ul>
+          <li>Ug ≈ 0,5–0,6</li>
+          <li>Uw ≤ 0,9–1,0</li>
+          <li>Uf ≈ 0,9–1,0</li>
+        </ul>
+      </div>
+      <div class="spec-row">
+        <h4>Фурнітура</h4>
+        <ul>
+          <li>Roto NX</li>
+          <li>Siegenia Titan</li>
+          <li>Winkhaus activPilot</li>
+          <li>Maco Multi-Matic</li>
+        </ul>
+      </div>
+      <div class="spec-row">
+        <h4>Монтаж</h4>
+        <ul>
+          <li>теплий монтаж</li>
+          <li>внутрішня пароізоляційна стрічка</li>
+          <li>ПСУЛ або зовнішня паропроникна стрічка</li>
+          <li>теплий підставочний профіль</li>
+          <li>монтаж саме під газоблок</li>
+        </ul>
+      </div>
+      <div class="spec-row">
+        <h4>Конструкція</h4>
+        <ul>
+          <li>статичний розрахунок великого вікна і дверей</li>
+          <li>мінімізувати дуже великі відкривні стулки</li>
+          <li>оптимальне армування</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <p class="sec-num">15 — Останнє питання</p>
+    <blockquote>«Якби ви будували цей будинок для себе і бюджет був не мінімальний, а оптимальний, яку комплектацію ви б поставили і чому?»</blockquote>
+    <p class="note">Це питання часто дуже показове. Хороший інженер почне пояснювати технічні причини. Менеджер, який просто продає, зазвичай почне говорити лише про ціну. Саме та відповідь допоможе зрозуміти, чи ви спілкуєтесь із фахівцем.</p>
+  </section>
+
+</main>
+</body>
+</html>
